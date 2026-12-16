@@ -1,23 +1,27 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://afafloudini.com/</loc>
-    <lastmod>2026-11-07</lastmod>
-    <priority>1.0</priority>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://afafloudini.com/departments.html</loc>
-    <lastmod>2026-11-07</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://afafloudini.com/articles.html</loc>
-    <lastmod>2026-11-07</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://afafloudini.com/localisation.html</loc>
-    <lastmod>2026-11-07</lastmod>
-    <priority>0.7</priority>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://afafloudini.com/afaf-loudini.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://afafloudini.com/confidentialite.html</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>

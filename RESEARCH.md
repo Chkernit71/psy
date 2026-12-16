@@ -15,3 +15,9 @@ The conference, television and interview images were already supplied in the rep
 The official full logo (`images/afaf-loudini-official-logo.jpeg`) was supplied directly by the site owner. The header and favicon use the matching transparent logo symbol already present in the repository. Neither artwork has been redrawn or recolored.
 
 The portrait used at `/images/afaf-portrait.webp` was supplied by the site owner from this image URL: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK3pgHrGV0g8MZ_tiEUqB3MCe0EJL-SmspSPpa6Jxbgw&s=10. It is stored locally so the site does not depend on a third-party thumbnail host.
+
+## SEO remediation — 16 December 2026
+
+The practitioner profile reuses the existing service formats and background descriptions and links SUP’RH, the September 2023 L’ODJ interview and the professional LinkedIn profile. No academic degree, institution, registration number or years of experience were inferred. Expanded service descriptions clarify the existing first-contact process; they do not add a new clinical specialty or treatment promise.
+
+The confidentiality information describes the actual static site, Google Fonts, Google Maps and external WhatsApp/e-mail/phone links. Official provider policies linked: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement, https://policies.google.com/privacy?hl=fr and https://www.whatsapp.com/legal/privacy-policy. It makes no jurisdiction-specific legal compliance claim. Schema vocabulary checked against https://schema.org/ProfessionalService.

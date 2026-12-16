@@ -22,7 +22,7 @@ if (menuButton && navigation) {
       menuButton.focus();
     }
   });
-  window.matchMedia('(min-width: 901px)').addEventListener('change', closeMenu);
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', closeMenu);
 }
 document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = String(new Date().getFullYear());

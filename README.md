@@ -8,6 +8,8 @@ Static French website for https://afafloudini.com/, hosted from the repository w
 - Responsive styles: `css/site.css`.
 - Accessible mobile navigation: `js/site.js`.
 - Content/image sources: `RESEARCH.md`.
+- Practitioner profile: `afaf-loudini.html`; visitor information: `confidentialite.html`.
+- Sitemap routes and dates: generated from `PAGES` and the explicit `PAGE_UPDATED` mapping in `scripts/build_site.py`. Update a page’s date only when its content meaningfully changes; builds do not advance dates automatically.
 
 After changing the page template, regenerate with Python 3.12+ and Pillow installed:
 
@@ -15,7 +17,7 @@ After changing the page template, regenerate with Python 3.12+ and Pillow instal
 python3 scripts/build_site.py
 ```
 
-The generated HTML is committed so hosting does not need Python. Existing page URLs, `CNAME`, `robots.txt`, and `sitemap.xml` are retained. Original image files and legacy styles/scripts remain available for old external links; the refreshed pages use only the new stylesheet and script.
+The generated HTML is committed so hosting does not need Python. Existing page URLs, `CNAME`, `robots.txt`, and `sitemap.xml` routes are retained. Original image files and legacy styles/scripts remain available for old external links; the refreshed pages use only the new stylesheet and script.
 
 ## Local preview
 
