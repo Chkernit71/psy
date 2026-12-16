@@ -355,3 +355,48 @@ nav .nav-appointment { padding: 12px 19px; color: white; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Audience and language-specific content share the existing brand palette. */
+.audience-section { border-bottom: 1px solid var(--line); }
+.audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; }
+.audience-grid article { scroll-margin-top: 130px; min-width: 0; }
+.audience-grid h3 { font-size: 2rem; }
+.language-link { font-size: .875rem; font-weight: 600; }
+html[dir="rtl"] { --serif: Tahoma, Arial, sans-serif; --sans: Tahoma, Arial, sans-serif; }
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { letter-spacing: 0; line-height: 1.55; }
+html[dir="rtl"] h1 { font-size: clamp(2rem, 3.8vw, 3.6rem); }
+html[dir="rtl"] h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+html[dir="rtl"] h3 { font-size: 1.5rem; }
+html[dir="rtl"] p { line-height: 2; }
+html[dir="rtl"] .eyebrow { letter-spacing: 0; }
+html[dir="rtl"] .brand { font-family: 'DM Serif Display', Georgia, serif; }
+html[dir="rtl"] .brand small { font-family: Tahoma, Arial, sans-serif; letter-spacing: 0; }
+html[dir="rtl"] .about-band p { color: #c6e1e4; max-width: 850px; }
+.arabic-services { margin-top: 35px; }
+.arabic-site-header nav { display: flex; }
+@media (max-width: 1100px) {
+  .js .arabic-site-header nav { display: flex; flex-direction: row; justify-content: space-between; gap: 24px; }
+}
+@media (max-width: 700px) {
+  .audience-grid { grid-template-columns: 1fr; gap: 35px; }
+  .utility-bar .language-link { flex-shrink: 0; }
+  html[dir="rtl"] .hero { gap: 25px; }
+}
+
+.cabinet-gallery { padding-block: 0 72px; }
+.cabinet-gallery .section-heading { margin-bottom: 30px; }
+.cabinet-gallery .lead { max-width: 700px; margin-bottom: 0; }
+.cabinet-photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.cabinet-photo-grid figure { min-width: 0; }
+.cabinet-photo-grid img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.cabinet-photo-grid figcaption { padding-top: 14px; font-size: .875rem; color: var(--muted); line-height: 1.6; }
+@media (max-width: 1000px) {
+  .cabinet-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+}
+@media (max-width: 700px) {
+  .cabinet-gallery { padding-bottom: 50px; }
+  .cabinet-photo-grid { gap: 22px 14px; }
+}
+@media (max-width: 380px) {
+  .cabinet-photo-grid { grid-template-columns: 1fr; }
+}

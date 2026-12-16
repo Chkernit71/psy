@@ -1,6 +1,6 @@
 # Afaf Loudini website
 
-Static French website for https://afafloudini.com/, hosted from the repository with GitHub Pages. No JavaScript framework or build step is required to serve the committed HTML files.
+Static French website with an Arabic homepage for https://afafloudini.com/, hosted from the repository with GitHub Pages. No JavaScript framework or build step is required to serve the committed HTML files.
 
 ## Editing
 
@@ -9,6 +9,8 @@ Static French website for https://afafloudini.com/, hosted from the repository w
 - Accessible mobile navigation: `js/site.js`.
 - Content/image sources: `RESEARCH.md`.
 - Practitioner profile: `afaf-loudini.html`; visitor information: `confidentialite.html`.
+- Arabic homepage: `ar.html` (RTL); reciprocal French/Arabic hreflang is emitted only on `index.html` and `ar.html`.
+- User target keyword mapping and remaining factual checks: `KEYWORD-STRATEGY.md`.
 - Sitemap routes and dates: generated from `PAGES` and the explicit `PAGE_UPDATED` mapping in `scripts/build_site.py`. Update a page’s date only when its content meaningfully changes; builds do not advance dates automatically.
 
 After changing the page template, regenerate with Python 3.12+ and Pillow installed:

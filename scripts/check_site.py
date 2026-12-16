@@ -9,10 +9,11 @@ ROOT=Path(__file__).resolve().parent.parent
 BASE='https://afafloudini.com'
 class Document(HTMLParser):
     def __init__(self, text):
-        super().__init__(); self.links=[]; self.ids=[]; self.h1=0; self.canonical=[]; self.og={}; self.json_blocks=[]; self.in_json=False; self.buffer=''; self.noindex=False; self.description=''; self.title=''; self.in_title=False
+        super().__init__(); self.links=[]; self.ids=[]; self.h1=0; self.canonical=[]; self.og={}; self.json_blocks=[]; self.in_json=False; self.buffer=''; self.noindex=False; self.description=''; self.title=''; self.in_title=False; self.language=''; self.direction=''; self.alternates={}
         self.feed(text)
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
+        if tag=='html': self.language=a.get('lang',''); self.direction=a.get('dir','ltr')
         if 'id' in a: self.ids.append(a['id'])
         if tag=='h1': self.h1+=1
         for key in ('href','src'):
@@ -20,6 +21,9 @@ class Document(HTMLParser):
         if tag=='img': assert 'alt' in a and a.get('width') and a.get('height'),a
         if tag=='iframe': assert a.get('title'),a
         if tag=='link' and a.get('rel')=='canonical': self.canonical.append(a['href'])
+        if tag=='link' and a.get('rel')=='alternate' and a.get('hreflang'):
+            assert a['hreflang'] not in self.alternates,'duplicate hreflang'
+            self.alternates[a['hreflang']]=a['href']
         if tag=='meta' and a.get('property','').startswith('og:'): self.og[a['property']]=a['content']
         if tag=='meta' and a.get('name')=='robots': self.noindex='noindex' in a.get('content','')
         if tag=='meta' and a.get('name')=='description': self.description=a.get('content','')
@@ -50,6 +54,13 @@ for name,page in pages.items():
     assert cabinet['logo']==BASE+'/images/logo_afaf_loudini.png',name
     assert entities[BASE+'/#afaf-loudini']['worksFor']=={'@id':cabinet['@id']},name
     assert entities[expected]['isPartOf']=={'@id':BASE+'/#website'},name
+    assert entities[expected]['inLanguage']==page.language,name
+    assert page.language==('ar' if name=='ar.html' else 'fr'),name
+    assert page.direction==('rtl' if name=='ar.html' else 'ltr'),name
+    if name in ('index.html','ar.html'):
+        assert page.alternates=={'fr':BASE+'/','ar':BASE+'/ar.html','x-default':BASE+'/'},name
+    else:
+        assert not page.alternates,(name,'untranslated pages must not claim a translated counterpart')
     def check_references(value):
         if isinstance(value,dict):
             if set(value)=={'@id'}:
@@ -64,6 +75,7 @@ for name,page in pages.items():
         services=[node for node in graph if node['@type']=='Service']
         assert len(services)==6 and len(entities[expected]['mainEntity'])==6
         assert {urlsplit(node['url']).fragment for node in services} <= set(page.ids)
+        assert {'enfant','adolescent'} <= set(page.ids)
     for link in page.links:
         url=urlsplit(link)
         if url.scheme and url.scheme not in ('http','https'): continue
@@ -86,4 +98,4 @@ assert len({page.title for page in pages.values()})==len(pages),'duplicate page 
 assert len({page.description for page in pages.values()})==len(pages),'duplicate descriptions'
 assert (ROOT/'CNAME').read_text().strip()=='afafloudini.com'
 assert 'Sitemap: '+BASE+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
-print(f'PASS: {len(pages)} pages; routes/assets, metadata, indexing, linked schema entities, six services, sitemap dates and domain configuration.')
+print(f'PASS: {len(pages)} pages; routes/assets, metadata, languages/hreflang, indexing, linked schema entities, service anchors, sitemap dates and domain configuration.')

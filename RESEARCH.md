@@ -21,3 +21,13 @@ The portrait used at `/images/afaf-portrait.webp` was supplied by the site owner
 The practitioner profile reuses the existing service formats and background descriptions and links SUP’RH, the September 2023 L’ODJ interview and the professional LinkedIn profile. No academic degree, institution, registration number or years of experience were inferred. Expanded service descriptions clarify the existing first-contact process; they do not add a new clinical specialty or treatment promise.
 
 The confidentiality information describes the actual static site, Google Fonts, Google Maps and external WhatsApp/e-mail/phone links. Official provider policies linked: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement, https://policies.google.com/privacy?hl=fr and https://www.whatsapp.com/legal/privacy-policy. It makes no jurisdiction-specific legal compliance claim. Schema vocabulary checked against https://schema.org/ProfessionalService.
+
+## Target keyword update — 16 December 2026
+
+The user supplied the target query list recorded in `KEYWORD-STRATEGY.md` and asked to ignore the numeric annotations. Child/adolescent sections use the existing individual-consultation audiences and first-contact process. The Arabic homepage translates existing practitioner, service, appointment, address and FAQ information; it does not establish Arabic as a language offered during consultations. The practitioner name remains in Latin script rather than introducing an unconfirmed Arabic spelling. The professional title “psychothérapeute” remains pending confirmation; it has not been added as a claimed qualification.
+
+French/Arabic alternate-language annotations were checked against https://developers.google.com/search/docs/specialty/international/localized-versions. No keyword volumes, competition levels or positions have been inferred.
+
+## Cabinet photography — 16 December 2026
+
+The site owner supplied four photographs of the actual cabinet and building entrance in this chat. They are copied unchanged from the attachments into `images/cabinet-consultation.webp`, `images/cabinet-bureau.webp`, `images/cabinet-salon.webp` and `images/cabinet-entree.webp`. Captions identify visible spaces without inferring a floor number, accessibility arrangement or room-specific clinical service. The French contact page and Arabic homepage display all four photographs. The cabinet entity and contact-page social preview now use these actual premises photographs.
