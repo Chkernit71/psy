@@ -5,6 +5,7 @@ Static French and Arabic website for https://afafloudini.com/, hosted from the r
 ## Editing
 
 - French content, shared page structure and metadata: `scripts/build_site.py`.
+- Visitor guide and its French/Arabic copy: `scripts/guide_content.py`. The guide lives at `/choisir-psychologue-casablanca.html` and `/ar-choisir-psychologue-casablanca.html`, with links from the home and interventions pages, Article metadata, paired hreflang and sitemap entries. It is published as site content; practitioner authorship or clinical review is not asserted.
 - Arabic copy and paired routes: `scripts/translations_ar.py`. Every visible French string must have an Arabic translation; the build fails on missing translations.
 - Responsive styles: `css/site.css`.
 - Accessible mobile navigation: `js/site.js`.

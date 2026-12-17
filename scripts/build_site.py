@@ -5,6 +5,7 @@ from urllib.parse import quote
 import json
 import xml.etree.ElementTree as ET
 from translations_ar import AR_ROUTES, AR_META, arabic_html, translate
+from guide_content import GUIDE_SLUG, GUIDE_TITLE, GUIDE_DESCRIPTION, GUIDE_DATE, NIMH, APA, guide_body, guide_preview
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://afafloudini.com'
@@ -124,7 +125,7 @@ home=f'''<section class="hero-section"><div class="hero shell"><div class="hero-
 <section class="section shell" id="accompagnements"><div class="section-heading"><div><span class="eyebrow">LES ACCOMPAGNEMENTS</span><h2>Votre histoire est unique.<br>Votre accompagnement aussi.</h2></div><a class="text-link" href="/departments.html">Tous les accompagnements</a></div>{service_cards()}</section>
 <section class="about-band" id="about"><div class="shell about-grid"><div class="portrait-wrap">{photo('afaf-portrait.webp','Portrait d’Afaf Loudini, psychologue clinicienne')}<span class="portrait-caption">Une rencontre, avant tout.</span></div><div><span class="eyebrow">AFAF LOUDINI</span><h2>La personne,<br>au cœur de l’écoute.</h2><p class="lead">Psychologue clinicienne à Casablanca, j’accueille la parole de chacun avec attention, dans le respect de son histoire et de sa singularité.</p><p>Mon parcours associe la psychologie clinique, la psychopathologie du bébé et de l’adolescent, ainsi que l’ethnopsychanalyse. Il nourrit un travail auprès des personnes, des familles et des groupes.</p><a class="button light" href="/afaf-loudini.html">Découvrir mon parcours</a></div></div></section>
 <section class="section shell"><div class="section-heading"><div><span class="eyebrow">AU-DELÀ DU CABINET</span><h2>Partager, transmettre,<br>ouvrir la conversation.</h2></div><a class="text-link" href="/articles.html">Toutes les interventions</a></div><div class="editorial-grid"><a class="editorial-card" href="/articles.html#conferences">{photo('afaf-eventure.webp','Afaf Loudini prenant la parole lors de la conférence Eventure')}<span class="eyebrow">CONFÉRENCES & SENSIBILISATION</span><h3>Faire une place à la santé mentale.</h3><span class="text-link">Découvrir les interventions</span></a><a class="editorial-card" href="{LODJ}">{photo('afaf-entretien.webp','Illustration de l’entretien d’Afaf Loudini dans L’ODJ')}<span class="eyebrow">DANS LES MÉDIAS · L’ODJ</span><h3>Parler de l’impact psychologique du séisme.</h3><span class="text-link">Lire l’entretien</span></a></div></section>
-{faq()}
+{guide_preview()}{faq()}
 <section class="visit-band" id="nous_trouver"><div class="shell visit-grid"><div><span class="eyebrow">LE CABINET · CASABLANCA</span><h2>Un rendez-vous<br>au cœur du Maârif.</h2></div><div><p>305, boulevard Bir Anzarane<br>Romandie 2, Tour Ryad, appartement 1<br>Casablanca 20104</p><a class="text-link" href="/localisation.html">Préparer votre visite</a></div><a class="button secondary" href="{MAP}">Voir l’itinéraire</a></div></section>{cta()}'''
 
 def audience_sections():
@@ -141,7 +142,10 @@ profile = intro('VOTRE PSYCHOLOGUE', 'Afaf Loudini,<br><span class="accent">psyc
 
 privacy = intro('INFORMATIONS DU SITE', 'Contact et<br><span class="accent">confidentialité.</span>', 'Quelques repères sur le fonctionnement de ce site et les services utilisés pour nous contacter.') + '''<section class="shell prose information-page"><h2>Le cabinet et le site</h2><p>Ce site présente l’activité du cabinet d’Afaf Loudini, psychologue clinicienne, au 305 boulevard Bir Anzarane, Romandie 2, Tour Ryad, appartement 1, Maârif, Casablanca 20104.</p><p>Pour une question sur les informations du site, contactez le cabinet au <a href="tel:+212610098645">+212 610 09 86 45</a> ou par e-mail à <a href="mailto:afafloudini@gmail.com">afafloudini@gmail.com</a>.</p><h2>Prendre contact</h2><p>Ce site ne comporte pas de formulaire de consultation ni de compte patient. Les boutons de rendez-vous ouvrent WhatsApp ; les liens de téléphone et d’e-mail ouvrent les applications correspondantes. Le cabinet confirme le rendez-vous directement avec vous.</p><p>Les échanges effectués dans ces applications suivent leurs propres conditions et règles de confidentialité. Pour une demande de rendez-vous, vous pouvez commencer par indiquer vos disponibilités et le format souhaité.</p><h2>Hébergement et services externes</h2><p>Les pages sont hébergées sur GitHub Pages. Les polices de caractères sont chargées depuis Google Fonts et la page de contact contient une carte Google Maps. Ces fournisseurs peuvent recevoir des données techniques lors du chargement de leurs services, notamment votre adresse IP et des informations sur votre navigateur.</p><p>Le code de ce site n’intègre pas de script de mesure d’audience ni de publicité. Cela ne décrit pas les traitements propres aux services externes ou à l’hébergeur.</p><h2>En savoir plus sur ces services</h2><ul><li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Confidentialité chez GitHub</a></li><li><a href="https://policies.google.com/privacy?hl=fr">Règles de confidentialité de Google</a></li><li><a href="https://www.whatsapp.com/legal/privacy-policy">Politique de confidentialité de WhatsApp</a></li></ul><p><a class="text-link" href="/localisation.html">Coordonnées et accès au cabinet</a></p></section>'''
 
+articles = articles.replace(cta(), guide_preview() + cta())
+
 PAGES={
+GUIDE_SLUG: (GUIDE_TITLE, GUIDE_DESCRIPTION, guide_body(photo) + cta()),
 'index.html':('Psychologue Casablanca Maârif | Afaf Loudini','Afaf Loudini, psychologue à Casablanca Maârif : consultations pour enfants, adolescents, adultes, couples et familles, au cabinet ou en ligne. Rendez-vous.',home),
 'departments.html':('Consultations psychologiques à Casablanca | Afaf Loudini','Consultations à Casablanca avec Afaf Loudini : enfants, adolescents, adultes, thérapie de couple, accompagnement familial et séances en ligne.',services),
 'articles.html':('Interventions et médias | Afaf Loudini','Entretiens, conférences et interventions d’Afaf Loudini : L’ODJ, 2M, SUP’RH et sensibilisation à la santé mentale.',articles),
@@ -151,6 +155,7 @@ PAGES={
 '404.html':('Page introuvable | Afaf Loudini','Retrouvez le cabinet d’Afaf Loudini, psychologue clinicienne à Casablanca.',notfound)}
 
 PAGE_UPDATED = {
+    GUIDE_SLUG: GUIDE_DATE,
     'index.html': '2026-12-17',
     'departments.html': '2026-12-17',
     'articles.html': '2026-12-17',
@@ -190,6 +195,17 @@ def structured_data(filename, url, title, description, language='fr'):
          'address': {'@type': 'PostalAddress', 'streetAddress': '305 boulevard Bir Anzarane, Romandie 2, Tour Ryad, appartement 1', 'addressLocality': 'Casablanca', 'postalCode': '20104', 'addressCountry': 'MA'}},
         page,
     ]
+    if filename == GUIDE_SLUG:
+        article_id = url + '#article'
+        page['mainEntity'] = {'@id': article_id}
+        graph.append({
+            '@type': 'Article', '@id': article_id, 'url': url,
+            'headline': title, 'description': description, 'inLanguage': language,
+            'mainEntityOfPage': {'@id': url}, 'isPartOf': {'@id': website_id},
+            'publisher': {'@id': cabinet_id}, 'dateModified': PAGE_UPDATED[filename],
+            'image': [BASE + '/images/cabinet-consultation.webp'],
+            'citation': [NIMH, APA],
+        })
     if filename == 'departments.html':
         service_ids = []
         for _, slug, name, _, detail in SERVICES:
@@ -209,7 +225,7 @@ def render_page(source_filename, title, description, body, language):
     direction = ' dir="rtl"' if language == 'ar' else ''
     image_alt = 'Afaf Loudini lors d’une intervention à SUP’RH'
     social_image = BASE + '/images/afaf-conference.webp'
-    if source_filename == 'localisation.html':
+    if source_filename in ('localisation.html', GUIDE_SLUG):
         social_image = BASE + '/images/cabinet-consultation.webp'
         image_alt = CABINET_PHOTOS[0][2]
     markup = header(source_filename) + '<main id="main">' + body + '</main>' + footer()
@@ -221,10 +237,11 @@ def render_page(source_filename, title, description, body, language):
     if source_filename != '404.html':
         alternates = f'<link rel="alternate" hreflang="fr" href="{BASE + page_url(source_filename)}"><link rel="alternate" hreflang="ar" href="{BASE}/{AR_ROUTES[source_filename]}"><link rel="alternate" hreflang="x-default" href="{BASE + page_url(source_filename)}">'
     schema = structured_data(source_filename, url, title, description, language)
+    og_type = 'article' if source_filename == GUIDE_SLUG else 'website'
     metadata = '<meta name="robots" content="noindex, follow">' if source_filename == '404.html' else f'<link rel="canonical" href="{url}">'
     html = f'''<!doctype html>
 <html lang="{language}"{direction}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description)}">{metadata}{alternates}
-<meta name="theme-color" content="#f1f9fa"><meta property="og:type" content="website"><meta property="og:locale" content="{locale}"><meta property="og:site_name" content="Afaf Loudini"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{social_image}"><meta property="og:image:alt" content="{image_alt}"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f1f9fa"><meta property="og:type" content="{og_type}"><meta property="og:locale" content="{locale}"><meta property="og:site_name" content="Afaf Loudini"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{social_image}"><meta property="og:image:alt" content="{image_alt}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/logo_afaf_loudini.png" type="image/png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/site.css"><script defer src="/js/site.js"></script>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body>{markup}</body></html>'''
     (ROOT / filename).write_text(html + '\n')

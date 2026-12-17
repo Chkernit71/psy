@@ -39,3 +39,10 @@ The owner supplied Instagram https://www.instagram.com/psy.afafloudini and Faceb
 ## Complete FR / AR versions — 17 December 2026
 
 At the owner’s request, all seven French page templates now also produce complete Arabic versions with the same structure, images, services, gallery, FAQs and privacy information. Arabic copy is maintained explicitly in `scripts/translations_ar.py`; incomplete translations stop the build. Internal navigation stays in the selected language, and the FR / العربية control switches to the matching page and retains section anchors when JavaScript is enabled. The old abbreviated Arabic homepage and French-only labels have been replaced. Translation does not establish Arabic as a language offered in consultations. Professional identity and owner-confirmed social URLs are unchanged.
+
+## Choosing a psychologist guide — 17 December 2026
+
+- User selected the French title “Psy à Casa : comment choisir un psychologue à Casablanca ?” and URL `/choisir-psychologue-casablanca.html`.
+- New original French and Arabic copy covers appointment preparation, questions to ask, access to the actual Maârif cabinet and existing services. No fees, qualifications, availability, session language, clinical outcomes, practitioner authorship or review have been invented.
+- General preparation references consulted: [NIMH — Psychotherapies](https://www.nimh.nih.gov/health/topics/psychotherapies), particularly questions about experience, approach and confidentiality; [APA — Understanding psychotherapy](https://www.apa.org/topics/psychotherapy/understanding), particularly practical selection and first appointment preparation. The article explains that their US administrative/professional rules are not Moroccan rules.
+- [Google Article guidance](https://developers.google.com/search/docs/appearance/structured-data/article) informed the Article node, matching visible headline, image, publisher, language and last-modified date. No fabricated author or review property. The canonical, hreflang and sitemap use the shared page generator.

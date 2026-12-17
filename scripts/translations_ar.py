@@ -2,8 +2,10 @@
 from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, urlunsplit
+from guide_content import GUIDE_SLUG, GUIDE_TRANSLATIONS
 
 AR_ROUTES = {
+    GUIDE_SLUG: 'ar-' + GUIDE_SLUG,
     'index.html': 'ar.html',
     'departments.html': 'ar-departments.html',
     'afaf-loudini.html': 'ar-afaf-loudini.html',
@@ -14,6 +16,7 @@ AR_ROUTES = {
 }
 
 AR_META = {
+    GUIDE_SLUG: (GUIDE_TRANSLATIONS['Psy à Casa : comment choisir un psychologue à Casablanca ?'], 'كيف تختار أخصائياً نفسياً بالدار البيضاء؟ معلومات عن التكوين والأسئلة والتعرفة التي يجب تأكيدها والوصول إلى المعاريف والاستعداد للموعد الأول.'),
     'index.html': ('أخصائية نفسية بالدار البيضاء المعاريف | Afaf Loudini', 'Afaf Loudini أخصائية نفسية في المعاريف بالدار البيضاء. استشارات للأطفال والمراهقين والبالغين والأزواج والأسرة، في العيادة أو عن بُعد، بموعد مسبق.'),
     'departments.html': ('الاستشارات النفسية بالدار البيضاء | Afaf Loudini', 'استشارات نفسية بالدار البيضاء مع Afaf Loudini للأطفال والمراهقين والبالغين والأزواج والأسرة، وجلسات عبر الاتصال المرئي.'),
     'afaf-loudini.html': ('Afaf Loudini، أخصائية نفسية إكلينيكية بالدار البيضاء', 'تعرّف على مسار Afaf Loudini ومجالات مواكبتها النفسية في المعاريف بالدار البيضاء، وعلى مراجعها وتدخلاتها المنشورة.'),
@@ -261,6 +264,8 @@ AR = {
     "Politique de confidentialité de WhatsApp": "سياسة الخصوصية لدى واتساب",
     "Coordonnées et accès au cabinet": "بيانات التواصل والوصول إلى العيادة",
 }
+
+AR.update(GUIDE_TRANSLATIONS)
 
 UNCHANGED = {'Afaf Loudini', 'Instagram', 'Facebook', 'LinkedIn', 'FR', 'العربية', '+', '.', '©', '☰', '+212 610 09 86 45', 'afafloudini@gmail.com'}
 

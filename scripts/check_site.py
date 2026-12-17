@@ -7,6 +7,7 @@ from datetime import date
 import json
 import xml.etree.ElementTree as ET
 from translations_ar import AR_ROUTES
+from guide_content import GUIDE_SLUG, GUIDE_TITLE, NIMH, APA
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://afafloudini.com'
@@ -120,6 +121,18 @@ for name, page in pages.items():
     check_references(graph, entities, name)
     if source == 'localisation.html': assert entities[expected]['@type'] == 'ContactPage'
     if source == 'afaf-loudini.html': assert entities[expected]['mainEntity'] == {'@id': BASE + '/#afaf-loudini'}
+    if source == GUIDE_SLUG:
+        article = entities[expected + '#article']
+        assert article['@type'] == 'Article' and article['headline'] == page.title
+        assert article['publisher'] == {'@id': cabinet['@id']}
+        assert article['mainEntityOfPage'] == {'@id': expected}
+        assert entities[expected]['mainEntity'] == {'@id': article['@id']}
+        assert 'author' not in article and 'reviewedBy' not in article, 'Do not imply practitioner authorship or review'
+        assert article['citation'] == [NIMH, APA]
+        assert NIMH in page.body_links and APA in page.body_links
+        assert page.og['og:type'] == 'article'
+        assert {'demande', 'formation', 'questions', 'pratique', 'premier-rendez-vous', 'cabinet', 'sources'} <= set(page.ids)
+        if language == 'fr': assert page.title == GUIDE_TITLE
     if source == 'departments.html':
         services = [node for node in graph if node['@type'] == 'Service']
         assert len(services) == 6 and len(entities[expected]['mainEntity']) == 6
@@ -138,6 +151,10 @@ for fr, ar in AR_ROUTES.items():
     assert pages[fr].ids == pages[ar].ids, (fr, 'section anchors differ')
     assert pages[fr].main_tags == pages[ar].main_tags, (fr, 'translated page layout differs')
     assert pages[fr].main_images == pages[ar].main_images, (fr, 'translated page images differ')
+
+for source in ('index.html', 'articles.html'):
+    assert '/' + GUIDE_SLUG in pages[source].body_links, (source, 'guide must be discoverable')
+    assert '/' + AR_ROUTES[GUIDE_SLUG] in pages[AR_ROUTES[source]].body_links
 
 sitemap_root = ET.parse(ROOT / 'sitemap.xml').getroot()
 sitemap = [entry.find('{*}loc').text for entry in sitemap_root]

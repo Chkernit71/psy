@@ -31,6 +31,10 @@ Date: 16 December 2026. User-supplied target list. The annotations “1” and �
 - Arabic page availability does not establish languages spoken during consultations. No availability, fees, credentials, results or treatment specialty were invented.
 - Hreflang implementation follows [Google's localized-page guidance](https://developers.google.com/search/docs/specialty/international/localized-versions). Content remains readable and avoids keyword lists in hidden text, following [Google's spam policies](https://developers.google.com/search/docs/essentials/spam-policies).
 
+## Visitor guide — 17 December 2026
+
+Added `/choisir-psychologue-casablanca.html` with the user-selected title “Psy à Casa : comment choisir un psychologue à Casablanca ?”, plus its Arabic counterpart. This guide addresses choosing a professional and preparing an appointment; the homepage retains the broad Casablanca/Maârif service intent. Both guide pages have internal discovery links, self-canonicals, reciprocal hreflang, Article markup and sitemap entries. No ranking improvement is assumed. General preparation sources are NIMH and APA; their US professional rules are not presented as Moroccan rules, and no practitioner authorship or clinical review is claimed.
+
 ## Measurement after publication
 
 Use the owner's Search Console query and page reports to track these clusters over comparable periods. Track local-pack visibility separately through the actual Business Profile. Add dates and real data before reporting positions or improvements. The changes in this update are local until explicitly published.
