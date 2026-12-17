@@ -4,14 +4,18 @@ from html import escape
 from urllib.parse import quote
 import json
 import xml.etree.ElementTree as ET
+from translations_ar import AR_ROUTES, AR_META, arabic_html, translate
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://afafloudini.com'
 WA = 'https://wa.me/212610098645?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous.'
+WA_AR = 'https://wa.me/212610098645?text=' + quote('مرحباً، أرغب في الاستفسار عن موعد للاستشارة.')
 MAP = 'https://www.google.com/maps/search/?api=1&amp;query=Psychologue+Loudini+Afaf+305+Boulevard+Bir+Anzarane+Casablanca'
 SUP = 'https://suprh.com/cellule-decoute-psychologique/'
 LODJ = 'https://www.lodj.ma/Seisme-au-Maroc-comprendre-l-impact-psychologique-avec-Dr-Afaf-Loudini_a78071.html'
 LINKEDIN = 'https://ma.linkedin.com/in/afaf-loudini-447746131'
+INSTAGRAM = 'https://www.instagram.com/psy.afafloudini/'
+FACEBOOK = 'https://www.facebook.com/psy.loudiniafaf/'
 NAV = [('index.html','Accueil'),('departments.html','Accompagnements'),('afaf-loudini.html','Votre psychologue'),('articles.html','Interventions'),('localisation.html','Le cabinet')]
 
 def button(label='Prendre rendez-vous', href=WA, secondary=False):
@@ -25,16 +29,27 @@ def photo(name, alt, cls='', eager=False):
         src += '?v=242cb25'
     return f'<img class="{cls}" src="{src}" alt="{escape(alt)}" width="{w}" height="{h}" {"fetchpriority=\"high\"" if eager else "loading=\"lazy\""} decoding="async">'
 
+def page_url(filename):
+    return '/' if filename == 'index.html' else '/' + filename
+
+
+def language_switch(current):
+    return f'''<div class="language-switch" role="group" aria-label="Choix de langue"><a href="{page_url(current)}" data-language="fr" lang="fr" hreflang="fr" dir="ltr" aria-current="page">FR</a><a href="/{AR_ROUTES[current]}" data-language="ar" lang="ar" hreflang="ar" dir="rtl">العربية</a></div>'''
+
 def header(current):
     links=''.join(f'<a href="{"/" if f=="index.html" else "/"+f}"'+(' aria-current="page"' if f==current else '')+f'>{label}</a>' for f,label in NAV)
     return f'''<a class="skip-link" href="#main">Aller au contenu</a>
-<div class="utility-bar"><div class="shell"><span>Cabinet de psychologie · Casablanca</span><a href="/ar.html" lang="ar" dir="rtl" class="language-link">العربية</a><a href="tel:+212610098645">Nous appeler : +212 610 09 86 45</a></div></div><header class="site-header"><div class="shell header-inner">
+<header class="site-header"><div class="utility-bar"><div class="shell"><span class="utility-label">Cabinet de psychologie · Casablanca</span>{language_switch(current)}<a href="tel:+212610098645" aria-label="Appeler le cabinet"><span class="call-label">Nous appeler : </span><bdi dir="ltr">+212 610 09 86 45</bdi></a></div></div><div class="shell header-inner">
 <a class="brand" href="/" aria-label="Afaf Loudini — Accueil"><img class="brand-logo" src="/images/logo_afaf_loudini.png" alt="" width="1176" height="807"><span>Afaf Loudini<small>Psychologue clinicienne</small></span></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" type="button" hidden>Menu <span aria-hidden="true">☰</span></button>
 <nav id="navigation" aria-label="Navigation principale">{links}<a class="nav-appointment" href="{WA}">Prendre rendez-vous</a></nav></div></header>'''
 
+def social_links():
+    return f'<div class="social-links"><a href="{INSTAGRAM}" lang="en" dir="ltr">Instagram</a><a href="{FACEBOOK}" lang="en" dir="ltr">Facebook</a><a href="{LINKEDIN}" lang="en" dir="ltr">LinkedIn</a></div>'
+
+
 def footer():
-    return f'''<footer class="site-footer"><div class="shell footer-grid"><div><a class="footer-brand" href="/" aria-label="Afaf Loudini — Accueil"><img class="footer-logo" src="/images/logo_afaf_loudini.png" alt="" width="1176" height="807"><span>Afaf Loudini<small>Psychologue clinicienne</small></span></a><p>Un espace pour être écouté.<br>Un temps pour avancer, à votre rythme.</p></div><div><h2>Le cabinet</h2><address>305, boulevard Bir Anzarane<br>Romandie 2, Tour Ryad, appartement 1<br>Maârif, Casablanca 20104</address><a href="{MAP}">Obtenir l’itinéraire</a></div><div><h2>Restons en contact</h2><a href="tel:+212610098645">+212 610 09 86 45</a><a href="mailto:afafloudini@gmail.com">afafloudini@gmail.com</a><div class="social-links"><a href="https://www.instagram.com/psy.loudiniafaf/">Instagram</a><a href="{LINKEDIN}">LinkedIn</a></div></div></div><div class="shell footer-bottom"><span>© <span data-year>2026</span> Afaf Loudini</span><span>Consultations sur rendez-vous</span><a href="/afaf-loudini.html">Votre psychologue</a><a href="/confidentialite.html">Confidentialité</a><a href="/localisation.html">Contact &amp; accès</a></div></footer>'''
+    return f'''<footer class="site-footer"><div class="shell footer-grid"><div><a class="footer-brand" href="/" aria-label="Afaf Loudini — Accueil"><img class="footer-logo" src="/images/logo_afaf_loudini.png" alt="" width="1176" height="807"><span>Afaf Loudini<small>Psychologue clinicienne</small></span></a><p>Un espace pour être écouté.<br>Un temps pour avancer, à votre rythme.</p></div><div><h2>Le cabinet</h2><address>305, boulevard Bir Anzarane<br>Romandie 2, Tour Ryad, appartement 1<br>Maârif, Casablanca 20104</address><a href="{MAP}">Obtenir l’itinéraire</a></div><div><h2>Restons en contact</h2><a href="tel:+212610098645">+212 610 09 86 45</a><a href="mailto:afafloudini@gmail.com">afafloudini@gmail.com</a>{social_links()}</div></div><div class="shell footer-bottom"><span>© <span data-year>2026</span> Afaf Loudini</span><span>Consultations sur rendez-vous</span><a href="/afaf-loudini.html">Votre psychologue</a><a href="/confidentialite.html">Confidentialité</a><a href="/localisation.html">Contact &amp; accès</a></div></footer>'''
 
 def cta():
     return f'''<section class="closing shell"><div><span class="eyebrow">LE PREMIER PAS</span><h2>Et si l’on prenait<br>le temps d’en parler ?</h2><p>Contactez le cabinet pour convenir d’un premier rendez-vous.</p></div>{button()}</section>'''
@@ -126,21 +141,6 @@ profile = intro('VOTRE PSYCHOLOGUE', 'Afaf Loudini,<br><span class="accent">psyc
 
 privacy = intro('INFORMATIONS DU SITE', 'Contact et<br><span class="accent">confidentialité.</span>', 'Quelques repères sur le fonctionnement de ce site et les services utilisés pour nous contacter.') + '''<section class="shell prose information-page"><h2>Le cabinet et le site</h2><p>Ce site présente l’activité du cabinet d’Afaf Loudini, psychologue clinicienne, au 305 boulevard Bir Anzarane, Romandie 2, Tour Ryad, appartement 1, Maârif, Casablanca 20104.</p><p>Pour une question sur les informations du site, contactez le cabinet au <a href="tel:+212610098645">+212 610 09 86 45</a> ou par e-mail à <a href="mailto:afafloudini@gmail.com">afafloudini@gmail.com</a>.</p><h2>Prendre contact</h2><p>Ce site ne comporte pas de formulaire de consultation ni de compte patient. Les boutons de rendez-vous ouvrent WhatsApp ; les liens de téléphone et d’e-mail ouvrent les applications correspondantes. Le cabinet confirme le rendez-vous directement avec vous.</p><p>Les échanges effectués dans ces applications suivent leurs propres conditions et règles de confidentialité. Pour une demande de rendez-vous, vous pouvez commencer par indiquer vos disponibilités et le format souhaité.</p><h2>Hébergement et services externes</h2><p>Les pages sont hébergées sur GitHub Pages. Les polices de caractères sont chargées depuis Google Fonts et la page de contact contient une carte Google Maps. Ces fournisseurs peuvent recevoir des données techniques lors du chargement de leurs services, notamment votre adresse IP et des informations sur votre navigateur.</p><p>Le code de ce site n’intègre pas de script de mesure d’audience ni de publicité. Cela ne décrit pas les traitements propres aux services externes ou à l’hébergeur.</p><h2>En savoir plus sur ces services</h2><ul><li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Confidentialité chez GitHub</a></li><li><a href="https://policies.google.com/privacy?hl=fr">Règles de confidentialité de Google</a></li><li><a href="https://www.whatsapp.com/legal/privacy-policy">Politique de confidentialité de WhatsApp</a></li></ul><p><a class="text-link" href="/localisation.html">Coordonnées et accès au cabinet</a></p></section>'''
 
-WA_AR = 'https://wa.me/212610098645?text=' + quote('مرحباً، أرغب في الاستفسار عن موعد للاستشارة.')
-AR_SERVICES = [
-    ('استشارة فردية', 'تستقبل Afaf Loudini الأطفال والمراهقين والبالغين للاستشارات الفردية. يتيح اللقاء الأول التعبير عن سبب طلب الاستشارة وطرح الأسئلة حول كيفية المتابعة.'),
-    ('استشارات الأزواج والأسرة', 'يمكن أن تتناول الاستشارات صعوبات التواصل والتوترات في العلاقة، أو صعوبات تستدعي حضور الأسرة أو أحد المقربين. تُناقش طريقة المواكبة مباشرة مع الأخصائية.'),
-    ('استشارة عن بُعد', 'تتوفر جلسات عبر الاتصال المرئي. يُرجى التواصل مع العيادة لمناقشة مدى ملاءمة هذا النوع من الاستشارة لحالتك وطريقة تنظيمه.')
-]
-
-def arabic_header():
-    return f'''<a class="skip-link" href="#main">انتقل إلى المحتوى</a><header class="site-header arabic-site-header"><div class="shell header-inner"><a class="brand" href="/ar.html"><img class="brand-logo" src="/images/logo_afaf_loudini.png" alt="" width="1176" height="807"><span><bdi lang="fr">Afaf Loudini</bdi><small>أخصائية نفسية</small></span></a><nav aria-label="التنقل الرئيسي"><a href="#cabinet">العنوان والتواصل</a><a href="/" lang="fr">Français</a></nav></div></header>'''
-
-def arabic_footer():
-    return '''<footer class="site-footer"><div class="shell"><h2>عيادة <bdi lang="fr">Afaf Loudini</bdi></h2><address>305، شارع بئر أنزران، روماندي 2، برج الرياض، شقة 1<br>المعاريف، الدار البيضاء 20104</address><p><a href="tel:+212610098645"><bdi dir="ltr">+212 610 09 86 45</bdi></a><br><a href="mailto:afafloudini@gmail.com"><bdi dir="ltr">afafloudini@gmail.com</bdi></a></p><div class="context-links"><a href="/" lang="fr">Français</a><a href="/confidentialite.html">معلومات الخصوصية (بالفرنسية)</a></div><p>© <span data-year>2026</span> <bdi lang="fr">Afaf Loudini</bdi> · الاستقبال بموعد مسبق</p></div></footer>'''
-
-arabic = f'''<section class="hero-section"><div class="shell hero arabic-hero"><div class="hero-copy"><span class="eyebrow">المعاريف · الدار البيضاء</span><h1>أخصائية نفسية<br><span class="accent">بالدار البيضاء، المعاريف.</span></h1><p class="lead"><bdi lang="fr">Afaf Loudini</bdi> أخصائية نفسية إكلينيكية تستقبلك بموعد مسبق في حي المعاريف بالدار البيضاء. تقدم استشارات فردية للأطفال والمراهقين والبالغين، واستشارات للأزواج والأسرة، وجلسات عن بُعد حسب الترتيبات المتفق عليها.</p><a class="button" href="{WA_AR}">الاستفسار عن موعد</a><p class="hero-note">في العيادة أو عن بُعد، حسب الحالة والترتيبات المتفق عليها.</p></div><figure class="hero-visual"><div class="hero-image-frame">{photo('afaf-conference.webp','Afaf Loudini خلال لقاء في SUP’RH',eager=True)}</div></figure></div></section><section class="section shell" id="accompagnements"><span class="eyebrow">الاستشارات</span><h2>مساحة للحديث عن الصعوبات التي تمر بها.</h2><div class="service-grid arabic-services">{''.join(f'<article class="service-card"><h3>{title}</h3><p>{text}</p><a class="text-link" href="{WA_AR}">الاستفسار عن الاستشارة</a></article>' for title,text in AR_SERVICES)}</div></section><section class="about-band"><div class="shell"><span class="eyebrow">عن الأخصائية</span><h2>الإنصات إلى قصتك وخصوصيتك.</h2><p>يجمع مسار <bdi lang="fr">Afaf Loudini</bdi> بين علم النفس الإكلينيكي وعلم النفس المرضي لدى الرضّع والمراهقين والتحليل النفسي الإثني. وتشارك أيضاً في لقاءات جامعية وتدخلات إعلامية حول الصحة النفسية.</p><a class="button light" href="/afaf-loudini.html">التعرف على المسار والمراجع (بالفرنسية)</a></div></section><section class="section shell faq-layout"><div><span class="eyebrow">قبل الموعد</span><h2>أسئلة عملية حول الاستشارة.</h2></div><div class="faq-list"><details><summary>كيف يمكن طلب موعد؟<span aria-hidden="true">+</span></summary><p>يمكنك الاتصال على <a href="tel:+212610098645"><bdi dir="ltr">+212 610 09 86 45</bdi></a> أو مراسلة العيادة عبر واتساب. يتم تأكيد الموعد مباشرة مع <bdi lang="fr">Afaf Loudini</bdi>.</p></details><details><summary>هل يمكن الاستشارة عن بُعد؟<span aria-hidden="true">+</span></summary><p>تتوفر جلسات عبر الاتصال المرئي. تُناقش طريقة تنظيمها ومدى ملاءمتها لحالتك مع العيادة قبل تحديد الموعد.</p></details><details><summary>ما مدة الجلسة وتكلفتها؟<span aria-hidden="true">+</span></summary><p>للاستفسار عن مدة الجلسة والتعرفة وطريقة الاستشارة، يُرجى التواصل مباشرة مع العيادة.</p></details></div></section>{cabinet_gallery("ar")}<section class="visit-band" id="cabinet"><div class="shell visit-grid"><div><span class="eyebrow">عنوان العيادة</span><h2>في قلب المعاريف<br>بالدار البيضاء.</h2></div><div><address>305، شارع بئر أنزران<br>روماندي 2، برج الرياض، شقة 1<br>المعاريف، الدار البيضاء 20104</address><p><bdi lang="fr">305 boulevard Bir Anzarane, Romandie 2, Tour Ryad, appartement 1, Casablanca 20104</bdi></p></div><a class="button secondary" href="{MAP}">عرض الموقع على الخريطة</a></div></section><section class="closing shell"><div><h2>الخطوة الأولى تبدأ بالتواصل.</h2><p>تواصل مع العيادة للاستفسار عن موعد وطريقة الاستشارة.</p></div><a class="button" href="{WA_AR}">التواصل عبر واتساب</a></section>'''
-
 PAGES={
 'index.html':('Psychologue Casablanca Maârif | Afaf Loudini','Afaf Loudini, psychologue à Casablanca Maârif : consultations pour enfants, adolescents, adultes, couples et familles, au cabinet ou en ligne. Rendez-vous.',home),
 'departments.html':('Consultations psychologiques à Casablanca | Afaf Loudini','Consultations à Casablanca avec Afaf Loudini : enfants, adolescents, adultes, thérapie de couple, accompagnement familial et séances en ligne.',services),
@@ -148,25 +148,22 @@ PAGES={
 'localisation.html':('Cabinet de psychologie à Casablanca Maârif | Afaf Loudini','Contactez Afaf Loudini au +212 610 09 86 45. Cabinet au 305 boulevard Bir Anzarane, Romandie 2, Tour Ryad, Maârif, Casablanca.',location),
 'afaf-loudini.html':('Afaf Loudini, psychologue clinicienne à Casablanca', 'Découvrez le parcours et les accompagnements d’Afaf Loudini, psychologue clinicienne à Casablanca Maârif, et ses références publiques.', profile),
 'confidentialite.html':('Contact et confidentialité | Cabinet Afaf Loudini', 'Informations sur le cabinet Afaf Loudini, les contacts et les services externes utilisés sur le site : WhatsApp, Google Maps, Google Fonts et GitHub Pages.', privacy),
-'ar.html':('أخصائية نفسية بالدار البيضاء المعاريف | Afaf Loudini', 'Afaf Loudini أخصائية نفسية في المعاريف بالدار البيضاء. استشارات للأطفال والمراهقين والبالغين والأزواج والأسرة، في العيادة أو عن بُعد، بموعد مسبق.', arabic),
 '404.html':('Page introuvable | Afaf Loudini','Retrouvez le cabinet d’Afaf Loudini, psychologue clinicienne à Casablanca.',notfound)}
 
 PAGE_UPDATED = {
-    'index.html': '2026-12-16',
-    'departments.html': '2026-12-16',
-    'articles.html': '2026-12-16',
-    'localisation.html': '2026-12-16',
-    'afaf-loudini.html': '2026-12-16',
-    'confidentialite.html': '2026-12-16',
-    'ar.html': '2026-12-16',
+    'index.html': '2026-12-17',
+    'departments.html': '2026-12-17',
+    'articles.html': '2026-12-17',
+    'localisation.html': '2026-12-17',
+    'afaf-loudini.html': '2026-12-17',
+    'confidentialite.html': '2026-12-17',
 }
 
 
-def structured_data(filename, url, title, description):
+def structured_data(filename, url, title, description, language='fr'):
     person_id = BASE + '/#afaf-loudini'
     cabinet_id = BASE + '/#cabinet'
     website_id = BASE + '/#website'
-    language = 'ar' if filename == 'ar.html' else 'fr'
     page_type = {'localisation.html': 'ContactPage', 'afaf-loudini.html': 'ProfilePage', 'articles.html': 'CollectionPage'}.get(filename, 'WebPage')
     page = {
         '@type': page_type, '@id': url, 'url': url, 'name': title,
@@ -183,7 +180,7 @@ def structured_data(filename, url, title, description):
         {'@type': 'Person', '@id': person_id, 'name': 'Afaf Loudini',
          'jobTitle': 'Psychologue clinicienne', 'url': BASE + '/afaf-loudini.html',
          'image': BASE + '/images/afaf-portrait.webp', 'worksFor': {'@id': cabinet_id},
-         'sameAs': [LINKEDIN, 'https://www.instagram.com/psy.loudiniafaf/']},
+         'sameAs': [LINKEDIN, INSTAGRAM, FACEBOOK]},
         {'@type': 'LocalBusiness', '@id': cabinet_id,
          'name': 'Cabinet Afaf Loudini — Psychologue clinicienne', 'url': BASE + '/',
          'description': 'Cabinet d’Afaf Loudini, psychologue clinicienne à Casablanca Maârif. Consultations sur rendez-vous.',
@@ -196,48 +193,58 @@ def structured_data(filename, url, title, description):
     if filename == 'departments.html':
         service_ids = []
         for _, slug, name, _, detail in SERVICES:
-            service_id = BASE + '/departments.html#' + slug
+            service_id = url + '#' + slug
             graph.append({'@type': 'Service', '@id': service_id, 'url': service_id,
-                          'name': name, 'description': detail, 'provider': {'@id': cabinet_id}})
+                          'name': translate(name) if language == 'ar' else name,
+                          'description': translate(detail) if language == 'ar' else detail, 'provider': {'@id': cabinet_id}})
             service_ids.append({'@id': service_id})
         page['mainEntity'] = service_ids
     return {'@context': 'https://schema.org', '@graph': graph}
 
-for filename,(title,description,body) in PAGES.items():
-    url=BASE+('/' if filename=='index.html' else '/'+filename)
-    language = 'ar' if filename == 'ar.html' else 'fr'
+
+def render_page(source_filename, title, description, body, language):
+    filename = AR_ROUTES[source_filename] if language == 'ar' else source_filename
+    url = BASE + page_url(filename)
     locale = 'ar_MA' if language == 'ar' else 'fr_MA'
     direction = ' dir="rtl"' if language == 'ar' else ''
-    image_alt = 'Afaf Loudini خلال لقاء في SUP’RH' if language == 'ar' else 'Afaf Loudini lors d’une intervention à SUP’RH'
+    image_alt = 'Afaf Loudini lors d’une intervention à SUP’RH'
     social_image = BASE + '/images/afaf-conference.webp'
-    if filename == 'localisation.html':
+    if source_filename == 'localisation.html':
         social_image = BASE + '/images/cabinet-consultation.webp'
         image_alt = CABINET_PHOTOS[0][2]
-    page_header = arabic_header() if language == 'ar' else header(filename)
-    page_footer = arabic_footer() if language == 'ar' else footer()
+    markup = header(source_filename) + '<main id="main">' + body + '</main>' + footer()
+    if language == 'ar':
+        title, description = AR_META[source_filename]
+        markup = arabic_html(markup, WA, WA_AR)
+        image_alt = translate(image_alt)
     alternates = ''
-    if filename in ('index.html', 'ar.html'):
-        alternates = f'<link rel="alternate" hreflang="fr" href="{BASE}/"><link rel="alternate" hreflang="ar" href="{BASE}/ar.html"><link rel="alternate" hreflang="x-default" href="{BASE}/">'
-    schema = structured_data(filename, url, title, description)
-    metadata=f'<meta name="robots" content="noindex, follow">' if filename=='404.html' else f'<link rel="canonical" href="{url}">'
-    html=f'''<!doctype html>
+    if source_filename != '404.html':
+        alternates = f'<link rel="alternate" hreflang="fr" href="{BASE + page_url(source_filename)}"><link rel="alternate" hreflang="ar" href="{BASE}/{AR_ROUTES[source_filename]}"><link rel="alternate" hreflang="x-default" href="{BASE + page_url(source_filename)}">'
+    schema = structured_data(source_filename, url, title, description, language)
+    metadata = '<meta name="robots" content="noindex, follow">' if source_filename == '404.html' else f'<link rel="canonical" href="{url}">'
+    html = f'''<!doctype html>
 <html lang="{language}"{direction}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description)}">{metadata}{alternates}
 <meta name="theme-color" content="#f1f9fa"><meta property="og:type" content="website"><meta property="og:locale" content="{locale}"><meta property="og:site_name" content="Afaf Loudini"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{social_image}"><meta property="og:image:alt" content="{image_alt}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/logo_afaf_loudini.png" type="image/png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/site.css"><script defer src="/js/site.js"></script>
-<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body>{page_header}<main id="main">{body}</main>{page_footer}</body></html>'''
-    (ROOT/filename).write_text(html+'\n')
-print(f'Rendered {len(PAGES)} static pages.')
+<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body>{markup}</body></html>'''
+    (ROOT / filename).write_text(html + '\n')
 
-# Generate the sitemap from the same route list as the pages. Dates change only
-# when an editor updates PAGE_UPDATED for a significant content revision.
+
+for source_filename, (title, description, body) in PAGES.items():
+    for language in ('fr', 'ar'):
+        render_page(source_filename, title, description, body, language)
+print(f'Rendered {len(PAGES) * 2} static pages in French and Arabic.')
+
+# Explicit editorial dates remain stable on rebuild; error pages stay outside the sitemap.
 ET.register_namespace('', 'http://www.sitemaps.org/schemas/sitemap/0.9')
 namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 urlset = ET.Element(f'{{{namespace}}}urlset')
-for filename in PAGES:
-    if filename == '404.html':
+for source_filename in PAGES:
+    if source_filename == '404.html':
         continue
-    entry = ET.SubElement(urlset, f'{{{namespace}}}url')
-    ET.SubElement(entry, f'{{{namespace}}}loc').text = BASE + ('/' if filename == 'index.html' else '/' + filename)
-    ET.SubElement(entry, f'{{{namespace}}}lastmod').text = PAGE_UPDATED[filename]
+    for filename in (source_filename, AR_ROUTES[source_filename]):
+        entry = ET.SubElement(urlset, f'{{{namespace}}}url')
+        ET.SubElement(entry, f'{{{namespace}}}loc').text = BASE + page_url(filename)
+        ET.SubElement(entry, f'{{{namespace}}}lastmod').text = PAGE_UPDATED[source_filename]
 ET.indent(urlset, space='  ')
 ET.ElementTree(urlset).write(ROOT / 'sitemap.xml', encoding='UTF-8', xml_declaration=True)

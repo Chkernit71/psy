@@ -31,3 +31,11 @@ French/Arabic alternate-language annotations were checked against https://develo
 ## Cabinet photography — 16 December 2026
 
 The site owner supplied four photographs of the actual cabinet and building entrance in this chat. They are copied unchanged from the attachments into `images/cabinet-consultation.webp`, `images/cabinet-bureau.webp`, `images/cabinet-salon.webp` and `images/cabinet-entree.webp`. Captions identify visible spaces without inferring a floor number, accessibility arrangement or room-specific clinical service. The French contact page and Arabic homepage display all four photographs. The cabinet entity and contact-page social preview now use these actual premises photographs.
+
+## Social profiles confirmed by the owner — 16 December 2026
+
+The owner supplied Instagram https://www.instagram.com/psy.afafloudini and Facebook https://www.facebook.com/psy.loudiniafaf/. These replace the previous Instagram handle in current page links and Person sameAs data; the French and Arabic footers share the same profile links.
+
+## Complete FR / AR versions — 17 December 2026
+
+At the owner’s request, all seven French page templates now also produce complete Arabic versions with the same structure, images, services, gallery, FAQs and privacy information. Arabic copy is maintained explicitly in `scripts/translations_ar.py`; incomplete translations stop the build. Internal navigation stays in the selected language, and the FR / العربية control switches to the matching page and retains section anchors when JavaScript is enabled. The old abbreviated Arabic homepage and French-only labels have been replaced. Translation does not establish Arabic as a language offered in consultations. Professional identity and owner-confirmed social URLs are unchanged.

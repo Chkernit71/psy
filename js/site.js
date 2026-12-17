@@ -27,3 +27,13 @@ if (menuButton && navigation) {
 document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
+
+// Each language has its own crawlable URL. Preserve equivalent section anchors.
+const languageLinks = document.querySelectorAll('.language-switch a');
+const syncLanguageAnchors = () => {
+  languageLinks.forEach((link) => {
+    link.hash = window.location.hash;
+  });
+};
+syncLanguageAnchors();
+window.addEventListener('hashchange', syncLanguageAnchors);

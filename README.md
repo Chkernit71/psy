@@ -1,19 +1,20 @@
 # Afaf Loudini website
 
-Static French website with an Arabic homepage for https://afafloudini.com/, hosted from the repository with GitHub Pages. No JavaScript framework or build step is required to serve the committed HTML files.
+Static French and Arabic website for https://afafloudini.com/, hosted from the repository with GitHub Pages. No JavaScript framework or build step is required to serve the committed HTML files.
 
 ## Editing
 
-- Content, shared page structure and metadata: `scripts/build_site.py`.
+- French content, shared page structure and metadata: `scripts/build_site.py`.
+- Arabic copy and paired routes: `scripts/translations_ar.py`. Every visible French string must have an Arabic translation; the build fails on missing translations.
 - Responsive styles: `css/site.css`.
 - Accessible mobile navigation: `js/site.js`.
 - Content/image sources: `RESEARCH.md`.
 - Practitioner profile: `afaf-loudini.html`; visitor information: `confidentialite.html`.
-- Arabic homepage: `ar.html` (RTL); reciprocal French/Arabic hreflang is emitted only on `index.html` and `ar.html`.
+- Complete Arabic counterparts: `ar.html`, `ar-departments.html`, `ar-afaf-loudini.html`, `ar-articles.html`, `ar-localisation.html`, `ar-confidentialite.html`, and `ar-404.html` (RTL). The FR / العربية toggle switches between the same pages and preserves section anchors with JavaScript. Public page pairs have reciprocal hreflang; both error pages are noindex and excluded from the sitemap.
 - User target keyword mapping and remaining factual checks: `KEYWORD-STRATEGY.md`.
 - Sitemap routes and dates: generated from `PAGES` and the explicit `PAGE_UPDATED` mapping in `scripts/build_site.py`. Update a page’s date only when its content meaningfully changes; builds do not advance dates automatically.
 
-After changing the page template, regenerate with Python 3.12+ and Pillow installed:
+After changing content or page templates, update the Arabic translations and regenerate with Python 3.12+ and Pillow installed:
 
 ```sh
 python3 scripts/build_site.py

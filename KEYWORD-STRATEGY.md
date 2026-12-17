@@ -27,7 +27,7 @@ Date: 16 December 2026. User-supplied target list. The annotations “1” and �
 
 - “Casa”/“Casablanca”, “psy”/“psychologue”, and “Maarif”/“Maârif” are treated as related intent. The French copy uses readable professional wording and normal spelling, rather than repeating every raw query.
 - Service sections keep their established fragment URLs. Separate pages can follow when genuinely distinct, practitioner-confirmed content is available; no near-duplicate pages were created for query variations.
-- The Arabic page contains visible service, location, appointment and FAQ information. Its self-canonical, Arabic language, RTL layout and reciprocal French/Arabic hreflang apply to the two home pages only. Other French pages have not been falsely marked as translated.
+- The Arabic page contains visible service, location, appointment and FAQ information. As of 17 December 2026, every French page has a complete Arabic counterpart with the same structure and internal navigation. Public page pairs have self-canonicals and reciprocal hreflang; the language toggle stays on the equivalent page. Both error pages remain noindex.
 - Arabic page availability does not establish languages spoken during consultations. No availability, fees, credentials, results or treatment specialty were invented.
 - Hreflang implementation follows [Google's localized-page guidance](https://developers.google.com/search/docs/specialty/international/localized-versions). Content remains readable and avoids keyword lists in hidden text, following [Google's spam policies](https://developers.google.com/search/docs/essentials/spam-policies).
 
